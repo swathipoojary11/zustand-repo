@@ -19,10 +19,14 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body>
+        <nav className="bg-white shadow p-4 flex gap-6 text-lg font-semibold">
+          <a href="/" className="hover:text-blue-600">Add Task</a>
+          <a href="/list" className="hover:text-blue-600">Task List</a>
+          <a href="/summary" className="hover:text-blue-600">Summary</a>
+        </nav>
+
+        <main className="max-w-3xl mx-auto mt-10">{children}</main>
       </body>
     </html>
   );
