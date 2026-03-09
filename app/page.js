@@ -1,37 +1,43 @@
 "use client";
 
 import { useState } from "react";
-import { useTaskStore } from "../store/taskStore";
+import { useTaskStore } from "./store/taskStore";
 
-
-export default function HomePage() {
-  const [text, setText] = useState("");
+export default function AddTask() {
+  const [task, setTask] = useState("");
   const addTask = useTaskStore((state) => state.addTask);
 
   const handleAdd = () => {
-    if (text.trim()) {
-      addTask(text);
-      setText("");
-    }
+    if (!task) return;
+    addTask(task);
+    setTask("");
   };
 
   return (
-    <div className="bg-white shadow p-6 rounded-lg">
-      <h1 className="text-2xl font-bold mb-4">Add a New Task</h1>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 via-pink-200 to-rose-200">
 
-      <input
-        className="w-full p-3 border rounded-lg mb-4"
-        placeholder="Enter your task..."
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-      />
+      <h1 className="text-4xl font-extrabold text-pink-700 mb-8 tracking-wide drop-shadow-sm">
+         Add Your Task
+      </h1>
 
-      <button
-        onClick={handleAdd}
-        className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
-      >
-        Add Task
-      </button>
+      <div className="bg-white/80 backdrop-blur-md p-8 rounded-2xl shadow-2xl w-96 border border-pink-200 transition-all duration-300 hover:shadow-pink-300">
+
+        <input
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
+          placeholder="Enter your task..."
+          className="border border-pink-300 focus:border-pink-500 focus:ring-2 focus:ring-pink-300 outline-none p-3 w-full rounded-lg mb-5 transition-all duration-200"
+        />
+
+        <button
+          onClick={handleAdd}
+          className="bg-gradient-to-r from-pink-500 to-rose-500 text-white w-full p-3 rounded-lg font-semibold shadow-md hover:scale-105 hover:from-pink-600 hover:to-rose-600 transition-all duration-200"
+        >
+          Add Task
+        </button>
+
+      </div>
+
     </div>
   );
 }
